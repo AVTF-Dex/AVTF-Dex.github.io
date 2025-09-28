@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>AVTF‑Dex — Adaptive Visual‑Tactile Fusion with Tactile Representations</title>
+  <meta name="description" content="Adaptive Visual‑Tactile Fusion with Tactile Representations for Dexterous Hands (AVTF‑Dex)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="brand__logo">AVTF‑Dex</span>
+        <span class="brand__tag">Research</span>
+      </a>
+      <nav class="nav">
+        <a href="#abstract">Abstract</a>
+        <a href="#videos">Videos</a>
+        <a href="#results">Results</a>
+        <a href="#attention">Attention</a>
+        <a href="#generalization">Generalization</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+      <button id="themeToggle" class="btn btn-ghost" aria-label="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <h1 class="title">Adaptive Visual‑Tactile Fusion with Tactile Representations for Dexterous Hands</h1>
+        <p class="subtitle">AVTF‑Dex · Adaptive fusion for contact‑rich dexterous manipulation</p>
+        <p class="authors">Authors: <em>To be updated</em></p>
+        <p class="affiliations">Affiliations: <em>To be updated</em></p>
+        <div class="cta">
+          <a class="btn" target="_blank" rel="noopener" href="#">Paper (placeholder)</a>
+          <a class="btn btn-ghost" href="#bibtex">BibTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="abstract" class="section">
+      <div class="container">
+        <h2>Abstract</h2>
+        <p>
+          We present AVTF‑Dex, an adaptive visual‑tactile fusion framework tailored for dexterous hands.
+          We first learn a global tactile representation from sparse, high‑dimensional multi‑finger signals by mapping
+          heterogeneous taxel layouts into a unified image and pretraining a sparse, energy‑gated ViT via masked
+          autoencoding. On top of this, we introduce a tactile‑intensity guided fusion module that dynamically adjusts
+          the relative contribution of vision and touch across contact and non‑contact phases, enabling contact‑aware
+          deep fusion. The fused features condition a diffusion policy to execute contact‑rich, fine‑grained manipulation.
+        </p>
+        <img class="img-fluid" src="img/pipeline-crop_01.png" alt="AVTF‑Dex overall architecture diagram" />
+      </div>
+    </section>
+
+    
+
+    <section id="videos" class="section">
+      <div class="container">
+        <h2>Videos</h2>
+
+        <div class="media" style="margin-bottom:1.5rem">
+          <div class="media__video">
+            <div class="video-frame" role="img" aria-label="Overview video placeholder">
+              <div class="video-placeholder">Overview video placeholder</div>
+            </div>
+          </div>
+          <div class="media__body">
+            <h4>Overview</h4>
+            <p>High‑level introduction to AVTF‑Dex. Replace with your overview video link and a short summary.</p>
+          </div>
+        </div>
+
+        <h3>Turn Block</h3>
+        <div class="grid two">
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/turn-ours-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>AVTF‑Dex</h4><p>Stable flipping with adaptive weighting between touch and vision.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/turn-DP3-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>DP3</h4><p>Strong visual prior; limited force awareness during flipping.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/turn-TAVI-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>TAVI</h4><p>Online RL with visual rewards; compare flipping robustness.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/turn-tac-only-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>Tactile‑Only</h4><p>No global visual guidance; prone to failure pre‑contact.</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2rem">Rotate Cup</h3>
+        <div class="grid two">
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/rotate-ours-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>AVTF‑Dex</h4><p>Controls tangential forces while maintaining contact.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/rotate-DP3-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>DP3</h4><p>Good approach but struggles with fine force modulation.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/rotate-TAVI-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>TAVI</h4><p>Compare rotation efficiency and stability.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/rotate-tac-only-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>Tactile‑Only</h4><p>Insufficient scene context to plan rotation.</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2rem">Flip Sponge</h3>
+        <div class="grid two">
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/flip-ours-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>AVTF‑Dex</h4><p>Handles deformability with contact‑aware fusion.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/flip-DP3-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>DP3</h4><p>Visual policy lacks fine force feedback.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/flip-TAVI-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>TAVI</h4><p>Compare flipping smoothness and success rate.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/flip-tac-only-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>Tactile‑Only</h4><p>May over‑ or under‑estimate necessary force.</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2rem">Grasp Deformable Object (Bread)</h3>
+        <div class="grid two">
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/grasp-ours-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>AVTF‑Dex</h4><p>Gentle grasping without deformation via tactile cues.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/grasp-DP3-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>DP3</h4><p>Vision‑only baseline for comparison.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/grasp-TAVI-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>TAVI</h4><p>Online RL baseline under the same task.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/grasp-tac-only-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>Tactile‑Only</h4><p>Force control without global context.</p></div>
+          </div>
+        </div>
+
+        
+      </div>
+    </section>
+
+    <section id="results" class="section section-alt">
+      <div class="container">
+        <h2>Results</h2>
+        <h3>Manipulation Performance</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Method</th><th>Turn Block</th><th>Rotate Cup</th><th>Flip Sponge</th><th>Grasp Object</th><th>Avg.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>DP3</td><td>20%</td><td>70%</td><td>20%</td><td>90%</td><td>50%</td></tr>
+              <tr><td>TAVI</td><td>50%</td><td>70%</td><td>80%</td><td>80%</td><td>70%</td></tr>
+              <tr><td>Tactile‑Only</td><td>0%</td><td>10%</td><td>10%</td><td>0%</td><td>5%</td></tr>
+              <tr><td><strong>AVTF‑Dex (Ours)</strong></td><td><strong>90%</strong></td><td><strong>100%</strong></td><td><strong>80%</strong></td><td><strong>100%</strong></td><td><strong>92.5%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:1.5rem">Ablation: Adaptive Multimodal Fusion (AMF)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Method</th><th>Turn Block</th><th>Rotate Cup</th><th>Flip Sponge</th><th>Grasp Object</th><th>Avg.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ours w/o AMF</td><td>60%</td><td>50%</td><td>60%</td><td>90%</td><td>65%</td></tr>
+              <tr><td><strong>Ours (AMF)</strong></td><td><strong>90%</strong></td><td><strong>100%</strong></td><td><strong>80%</strong></td><td><strong>100%</strong></td><td><strong>92.5%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="attention" class="section">
+      <div class="container">
+        <h2>Attention Visualization</h2>
+        <p>
+          We visualize modality attention and the predicted tactile activity over time to highlight adaptive weighting
+          between vision and touch. Replace the placeholder below with attention maps or curves.
+        </p>
+        <div class="img-wide" role="img" aria-label="Attention visualization placeholder">
+          <div class="img-placeholder">Attention / weight visualization placeholder</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="generalization" class="section section-alt">
+      <div class="container">
+        <h2>Generalization Studies</h2>
+        <div class="grid two">
+          <div>
+            <h3>Cross‑Device</h3>
+            <p>Our tactile representation decouples network design from hardware geometry via a one‑time topology map.</p>
+          </div>
+          <div>
+            <h3>Unseen Objects</h3>
+            <p>Zero‑shot tests on unseen block and cup sizes/colors show robust adaptation via contact‑aware fusion.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2rem">Cross‑Device (InspireHand)</h3>
+        <div class="grid two">
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/换手-turn-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>Turn Block — InspireHand</h4><p>Demonstrates cross‑device transfer using topology unfolding Φ.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><video src="video/换手-grasp-1.mp4" controls></video></div></div>
+            <div class="media__body"><h4>Grasp Bread — InspireHand</h4><p>Maintains performance without changing the backbone.</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2rem">Object Generalization</h3>
+        <div class="grid two">
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><div class="video-placeholder">Turn Block — varying blocks</div></div></div>
+            <div class="media__body"><h4>Turn Block — unseen blocks</h4><p>Zero‑shot tests with various sizes/colors.</p></div>
+          </div>
+          <div class="media">
+            <div class="media__video"><div class="video-frame"><div class="video-placeholder">Rotate Cup — varying cups</div></div></div>
+            <div class="media__body"><h4>Rotate Cup — unseen cups</h4><p>Adapts rotation strategy to geometry changes.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bibtex" class="section">
+      <div class="container">
+        <h2>BibTeX</h2>
+        <div class="bibtex">
+          <pre id="bibtexContent">@inproceedings{avtfdex2025,
+  title   = {Adaptive Visual-Tactile Fusion with Tactile Representations for Dexterous Hands},
+  author  = {To be updated},
+  booktitle = {To be updated},
+  year    = {2025}
+}
+</pre>
+          <button id="copyBib" class="btn" data-copy-target="#bibtexContent">Copy BibTeX</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Website template inspired by NeRFies & PerAct.</span>
+      <span>© 2025 AVTF‑Dex Authors</span>
+    </div>
+  </footer>
+</body>
+</html>
