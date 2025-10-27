@@ -181,15 +181,6 @@
 
         <h3 style="margin-top:1.5rem">Ablation: Impact of Fusion Mechanism and Tactile Representation</h3>
         <p>Both adaptive fusion (AMF) and pretrained tactile representation (TR) are critical for success. Removing AMF reduces performance due to static concatenation, while removing TR causes complete failure as simple MLP cannot extract cross-finger spatial features.</p>
-        <div class="media" style="margin-top:1.5rem">
-          <div class="media__image">
-            <img src="img/alpha.png" alt="Tactile Representation Visualization" />
-          </div>
-          <div class="media__body">
-            <h4>Tactile Representation Visualization</h4>
-            <p>Visualization of the hardware-decoupled tactile representation, showing unified tactile images and cross-finger spatial features.</p>
-          </div>
-        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -210,14 +201,21 @@
         <p>
           Our adaptive fusion mechanism dynamically modulates attention between vision and touch based on tactile activity (α). Before contact, attention is balanced (50-50). During active manipulation, tactile attention increases to 80%, prioritizing force control when most critical.
         </p>
-        <div class="media" style="margin-top:1.5rem">
-          <div class="media__image">
-            <img src="img/4.png" alt="Figure 4: Adaptive Visual-Tactile Fusion Mechanism" />
+        
+          <div style="margin-top:1.5rem">
+            <h4>Attention Weights Over Time</h4>
+            <div style="margin-bottom:1rem;width:50%;max-width:400px">
+              <div class="video-frame"><img src="gif/attention.gif" alt="Adaptive fusion attention visualization" /></div>
+            </div>
+            
+            <p>Visualization showing how tactile and visual attention weights dynamically adjust based on contact activity.</p>
           </div>
-          <div class="media__body">
-            <h4>Figure 4: Adaptive Visual-Tactile Fusion Mechanism</h4>
-            <p>Visualization of tactile activity (α) and corresponding attention weights during the Rotate Cup task.</p>
-          </div>
+
+        <div style="margin-top:2rem">
+          <h4 style="margin-top:1rem">Analysis of Tactile Activity Threshold</h4>
+          <img src="img/alpha.png" alt="Change of tactile activity α under different values of τ" style="width:100%;border:1px solid var(--border);border-radius:12px" />
+          
+          <p>Change of the value of α under different values of τ. Our chosen value, τ = 5, strikes an effective balance, filtering out noise while preserving important contact signals.</p>
         </div>
       </div>
     </section>
