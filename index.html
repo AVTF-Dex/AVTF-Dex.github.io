@@ -53,8 +53,6 @@
       </div>
     </section>
 
-    
-
     <section id="videos" class="section">
       <div class="container">
         <h2>Videos</h2>
@@ -138,56 +136,39 @@
             <h4>Tactile‑Only</h4>
           </div>
         </div>
-
-        
       </div>
     </section>
 
     <section id="results" class="section section-alt">
       <div class="container">
         <h2>Results</h2>
-        <h3>Multimodal Necessity: Grasp Deformable Object</h3>
-        <p>The Grasp Deformable Object task demonstrates the necessity of multimodal fusion. Tactile-Only policy fails to locate objects (0% success), while vision-only policy cannot control contact forces properly. Our method achieves 90% success through adaptive vision-tactile fusion.</p>
+        <h3>Manipulation Performance Comparison</h3>
+        <p>Our method achieves superior performance across all tasks through adaptive vision-tactile fusion. Single modalities have inherent limitations: Tactile-Only fails to locate objects, while vision-only (DP3) cannot control contact forces properly. Our SparseViT encoder captures cross-finger spatial features more effectively than single-finger reconstruction approaches.</p>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Method</th><th>Grasp Deformable Object (Success Rate)</th></tr>
+              <tr><th>Method</th><th>Grasp Deformable Object</th><th>Turn Block</th><th>Flip Sponge</th><th>Rotate Cup</th></tr>
             </thead>
             <tbody>
-              <tr><td>DP3</td><td>80%</td></tr>
-              <tr><td>Tactile‑Only</td><td>0%</td></tr>
-              <tr><td><strong>AVTF‑Dex (Ours)</strong></td><td><strong>90%</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 style="margin-top:1.5rem">Comparison in Complex Contact Tasks</h3>
-        <p>Our method outperforms all baselines across three complex manipulation tasks. While 3DTacDex performs well on Flip Sponge, it struggles with multi-finger coordination tasks. Our SP-ViT encoder captures cross-finger spatial features more effectively than single-finger reconstruction approaches.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Method</th><th>Turn Block (Success Rate)</th><th>Flip Sponge (Success Rate)</th><th>Rotate Cup (Avg. Angle)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>DP3</td><td>20%</td><td>20%</td><td>40°</td></tr>
-              <tr><td>3DTacDex</td><td>50%</td><td>80%</td><td>60°</td></tr>
-              <tr><td>Tactile‑Only</td><td>0%</td><td>10%</td><td>10°</td></tr>
-              <tr><td><strong>AVTF‑Dex (Ours)</strong></td><td><strong>90%</strong></td><td><strong>80%</strong></td><td><strong>80°</strong></td></tr>
+              <tr><td>DP3</td><td>80%</td><td>20%</td><td>20%</td><td>40°</td></tr>
+              <tr><td>3DTacDex</td><td>90%</td><td>50%</td><td>80%</td><td>60°</td></tr>
+              <tr><td>Tactile‑Only</td><td>0%</td><td>0%</td><td>10%</td><td>10°</td></tr>
+              <tr><td><strong>AVTF‑Dex (Ours)</strong></td><td><strong>90%</strong></td><td><strong>90%</strong></td><td><strong>90%</strong></td><td><strong>80°</strong></td></tr>
             </tbody>
           </table>
         </div>
 
         <h3 style="margin-top:1.5rem">Ablation: Impact of Fusion Mechanism and Tactile Representation</h3>
-        <p>Both adaptive fusion (AMF) and pretrained tactile representation (TR) are critical for success. Removing AMF reduces performance, while removing TR causes complete failure.</p>
+        <p>Both Adaptive Multi-modal Fusion (AMF) and pretrained tactile representation (TR) are critical. Removing AMF shows static learned weights, while removing TR causes performance collapse, indicating that advanced fusion cannot compensate for poor representation.</p>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Method</th><th>Turn Block</th><th>Flip Sponge</th><th>Rotate Cup</th></tr>
+              <tr><th>Method</th><th>Grasp Deformable Object</th><th>Turn Block</th><th>Flip Sponge</th><th>Rotate Cup</th></tr>
             </thead>
             <tbody>
-              <tr><td>Ours w/o AMF</td><td>50%</td><td>60%</td><td>60°</td></tr>
-              <tr><td>Ours w/o TR</td><td>20%</td><td>30%</td><td>40°</td></tr>
-              <tr><td><strong>Ours</strong></td><td><strong>90%</strong></td><td><strong>90%</strong></td><td><strong>80°</strong></td></tr>
+              <tr><td>Ours w/o AMF</td><td>70%</td><td>50%</td><td>60%</td><td>60°</td></tr>
+              <tr><td>Ours w/o TR</td><td>60%</td><td>30%</td><td>40%</td><td>40°</td></tr>
+              <tr><td><strong>Ours</strong></td><td><strong>90%</strong></td><td><strong>90%</strong></td><td><strong>90%</strong></td><td><strong>80°</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -198,7 +179,7 @@
       <div class="container">
         <h2>Attention Visualization</h2>
         <p>
-          Our adaptive fusion mechanism dynamically modulates attention between vision and touch based on tactile activity (α). Before contact, attention is balanced (50-50). During active manipulation, tactile attention increases to 80%, prioritizing force control when most critical.
+          Our adaptive fusion mechanism dynamically modulates attention between vision and touch. Before contact, the model focuses on visual features for localization. As manipulation begins and tactile activity peaks, attention shifts to tactile features for fine-grained force control.
         </p>
         <div class="grid two">
           <div class="video-card">
@@ -223,7 +204,7 @@
           <h4 style="margin-top:1rem">Analysis of Tactile Activity Threshold</h4>
           <img src="img/alpha.png" alt="Change of tactile activity α under different values of τ" style="width:100%;border:1px solid var(--border);border-radius:12px" />
           
-          <p>Change of the value of α under different values of τ. Our chosen value, τ = 5, strikes an effective balance, filtering out noise while preserving important contact signals.</p>
+          <p>Our chosen value, τ = 5, strikes an effective balance, filtering out noise while preserving important contact signals.</p>
         </div>
       </div>
     </section>
@@ -231,9 +212,9 @@
     <section id="generalization" class="section section-alt">
       <div class="container">
         <h2>Generalization Studies</h2>
-        <p>Our tactile representation scheme enables seamless transfer across different hardware platforms. By mapping irregular sensor arrays to unified 2D images, we successfully transferred from RobotEra Hand to InspireHand with only a topology map change, maintaining consistent performance across all tasks.</p>
+        <p>Our tactile representation scheme enables seamless transfer across different hardware platforms. By mapping irregular sensor arrays to unified 2D images, we successfully transferred from RobotEra Hand to InspireHand with only a topology map change, maintaining consistent performance despite significant differences in hand morphology and kinematics.</p>
 
-        <div class="grid two">
+        <div class="grid three">
           <div class="video-card">
             <div class="video-frame"><img src="gif/换手-turn-1_01.gif" alt="换手-turn-1" /></div>
             <h4>Turn Block — InspireHand</h4>
@@ -242,6 +223,22 @@
             <div class="video-frame"><img src="gif/换手-grasp-1_01.gif" alt="换手-grasp-1" /></div>
             <h4>Grasp Deformable Object — InspireHand</h4>
           </div>
+          <div class="video-card">
+            <div class="video-frame"><img src="gif/换手-flip-1_01.gif" alt="换手-flip-1" /></div>
+            <h4>Flip Sponge — InspireHand</h4>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:2rem">
+          <table>
+            <thead>
+              <tr><th>Hardware</th><th>Grasp Deformable Object</th><th>Turn Block</th><th>Flip Sponge</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>RobotEra Hand</td><td>90%</td><td>90%</td><td>90%</td></tr>
+              <tr><td><strong>Inspire Hand</strong></td><td><strong>90%</strong></td><td><strong>90%</strong></td><td><strong>90%</strong></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
